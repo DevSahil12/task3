@@ -1,0 +1,2 @@
+metric,trace_date,value_in_final_report,value_recomputed_from_raw,raw_row_count,duplicates_removed,currency_rows_normalized,status
+daily_revenue_usd,2026-08-03,4084.72,4084.72,11,0,3,PASS

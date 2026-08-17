@@ -1,0 +1,6 @@
+stage,owner,description
+VALIDATE,Data Engineering,"checking nulls, dupes, referential integrity on raw sources"
+CLEAN_ORDERS,Data Engineering,"dedupe on order_id, normalize currency to USD, parse timestamps"
+CLEAN_CUSTOMERS,CRM / Data Engineering,"fill missing region as 'Unknown', cast types"
+CLEAN_WEB_EVENTS,Marketing / Web Analytics,drop anonymous (null customer_id) sessions for customer-level metrics
+AGGREGATE,Analytics,"join orders+customers+products, compute daily KPI report"

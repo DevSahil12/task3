@@ -1,0 +1,82 @@
+digraph data_lifecycle {
+	bgcolor=white fontname=Helvetica fontsize=11 pad=0.4 rankdir=LR
+	node [fontname=Helvetica fontsize=10]
+	edge [fontname=Helvetica fontsize=9]
+	subgraph cluster_sources {
+		color="#4472C4" fontcolor="#4472C4" label="1. SOURCES  (where data is born)" style=rounded
+		node [color="#4472C4" fillcolor="#DCE6F5" shape=cylinder style=filled]
+		orders_db [label="Orders DB
+(transactional)
+updates: REAL-TIME
+owner: Sales/Eng"]
+		crm [label="CRM System
+customers
+updates: DAILY batch
+owner: CRM Team"]
+		web [label="Clickstream /
+Web Analytics
+updates: HOURLY
+owner: Marketing"]
+		pim [label="Product Catalog
+(PIM/Inventory)
+updates: WEEKLY
+owner: Inventory Team"]
+	}
+	node [color="#ED7D31" fillcolor="#FCE4D6" shape=box style="filled,rounded"]
+	validate [label="VALIDATE
+(nulls, dupes,
+referential checks)
+owner: Data Engineering"]
+	subgraph cluster_transform {
+		color="#ED7D31" fontcolor="#ED7D31" label="2. TRANSFORM  (who owns each stage)" style=rounded
+		node [color="#ED7D31" fillcolor="#FCE4D6" shape=box style="filled,rounded"]
+		clean_orders [label="Clean Orders
+dedupe + FX normalize
+owner: Data Engineering"]
+		clean_customers [label="Clean Customers
+fill nulls, cast types
+owner: CRM / Data Eng"]
+		clean_web [label="Clean Web Events
+drop anonymous rows
+owner: Marketing/WebAn"]
+	}
+	node [color="#70AD47" fillcolor="#E2EFDA" shape=box style="filled,rounded"]
+	aggregate [label="AGGREGATE
+join + compute daily KPIs
+owner: Analytics"]
+	node [color="#4472C4" fillcolor="#D9E1F2" shape=box3d style=filled]
+	processed [label="data/processed/
+*.csv (staged tables)"]
+	node [color="#BF9000" fillcolor="#FFF2CC" shape=note style=filled]
+	final_report [label="final_report.csv
+(SOURCE OF TRUTH
+for KPIs)
+owner: Analytics"]
+	node [color="#C00060" fillcolor="#FFE6F0" shape=component style=filled]
+	dashboard [label="Dashboard
+(dashboard_output/
+dashboard.png + .html)"]
+	node [color="#7F7F7F" fillcolor="#EDEDED" shape=folder style=filled]
+	retention [label="RETENTION
+raw: 90 days
+processed: 1 year
+PII (customer_id/region)
+masked after 180 days
+owner: Data Eng + Compliance"]
+	orders_db -> validate
+	crm -> validate
+	web -> validate
+	pim -> validate
+	validate -> clean_orders
+	validate -> clean_customers
+	validate -> clean_web
+	clean_orders -> aggregate
+	clean_customers -> aggregate
+	clean_web -> aggregate
+	pim -> aggregate [label="category lookup" style=dashed]
+	aggregate -> processed
+	processed -> final_report
+	final_report -> dashboard
+	processed -> retention [color="#7F7F7F" style=dotted]
+	orders_db -> retention [color="#7F7F7F" style=dotted]
+}

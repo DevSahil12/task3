@@ -1,0 +1,13 @@
+product_id,product_name,category,unit_price_usd,catalog_last_updated
+P001,Product 1,Electronics,191.48,2026-07-26
+P002,Product 2,Grocery,197.59,2026-07-27
+P003,Product 3,Apparel,36.39,2026-07-31
+P004,Product 4,Home,115.34,2026-07-28
+P005,Product 5,Home,95.85,2026-07-31
+P006,Product 6,Grocery,232.06,2026-07-27
+P007,Product 7,Electronics,162.75,2026-07-28
+P008,Product 8,Apparel,206.58,2026-07-30
+P009,Product 9,Electronics,113.64,2026-08-01
+P010,Product 10,Electronics,60.67,2026-07-26
+P011,Product 11,Apparel,140.87,2026-07-29
+P012,Product 12,Grocery,20.64,2026-07-26
